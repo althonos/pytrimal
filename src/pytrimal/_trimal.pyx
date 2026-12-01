@@ -485,7 +485,7 @@ cdef class Alignment:
 
         """
         return cls(
-            names=alignment.names, 
+            names=[name.encode() for name in alignment.names], 
             sequences=alignment.alignment
         )
 

@@ -306,12 +306,12 @@ class TestAlignment(unittest.TestCase):
     def test_from_pyhmmer(self):
         TextSequence = pyhmmer.easel.TextSequence
         sequences = [
-            TextSequence(sequence="-----GLGKVIV-YGIVLGTKSDQFSNWVVWLFPWNGLQIHMMGII", name=b"Sp8"),
-            TextSequence(sequence="-------DPAVL-FVIMLGTIT-KFS--SEWFFAWLGLEINMMVII", name=b"Sp10"),
-            TextSequence(sequence="AAAAAAAAALLTYLGLFLGTDYENFA--AAAANAWLGLEINMMAQI", name=b"Sp26"),
-            TextSequence(sequence="-----ASGAILT-LGIYLFTLCAVIS--VSWYLAWLGLEINMMAII", name=b"Sp6"),
-            TextSequence(sequence="--FAYTAPDLL-LIGFLLKTVA-TFG--DTWFQLWQGLDLNKMPVF", name=b"Sp17"),
-            TextSequence(sequence="-------PTILNIAGLHMETDI-NFS--LAWFQAWGGLEINKQAIL", name=b"Sp33"),
+            TextSequence(sequence="-----GLGKVIV-YGIVLGTKSDQFSNWVVWLFPWNGLQIHMMGII", name="Sp8"),
+            TextSequence(sequence="-------DPAVL-FVIMLGTIT-KFS--SEWFFAWLGLEINMMVII", name="Sp10"),
+            TextSequence(sequence="AAAAAAAAALLTYLGLFLGTDYENFA--AAAANAWLGLEINMMAQI", name="Sp26"),
+            TextSequence(sequence="-----ASGAILT-LGIYLFTLCAVIS--VSWYLAWLGLEINMMAII", name="Sp6"),
+            TextSequence(sequence="--FAYTAPDLL-LIGFLLKTVA-TFG--DTWFQLWQGLDLNKMPVF", name="Sp17"),
+            TextSequence(sequence="-------PTILNIAGLHMETDI-NFS--LAWFQAWGGLEINKQAIL", name="Sp33"),
         ]
         alignment = Alignment.from_pyhmmer(pyhmmer.easel.TextMSA(sequences=sequences))
         self.assertEqual(list(alignment.sequences), list(self.alignment.sequences))
@@ -321,7 +321,7 @@ class TestAlignment(unittest.TestCase):
     def test_to_pyhmmer(self):
         msa = self.alignment.to_pyhmmer()
         self.assertEqual(list(msa.alignment), list(self.alignment.sequences))
-        self.assertEqual(list(msa.names), list(self.alignment.names))
+        self.assertEqual(list(msa.names), [name.decode() for name in self.alignment.names])
 
 
 class TestTrimmedAlignment(TestAlignment):
